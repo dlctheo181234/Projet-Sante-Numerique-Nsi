@@ -1,77 +1,55 @@
 import pygame
-import numpy as np
-from btp import *
-#from mapgen import Map
-Map_Width = 1920
-Map_Height = 1080
-tile_size = 4
-Lbat = []
-W, H = Map_Width // tile_size, Map_Height // tile_size
-pygame.init()
+from btp import generer_batiments
+from entity import generer_entity
+from mapgen import Map
+
+TILE_SIZE = 4
+MAP_W, MAP_H = 480, 270  # en cases -> 1920 x 1080 pixels
 
 
 class Game:
-    DEBUG = False  # Mettre à True pour activer le mode debug (dessin des hitboxes)
     def __init__(self):
-        self.screen = pygame.display.set_mode((1920/1.5,1080/1.5), pygame.RESIZABLE)
-        self.clock = pygame.time.Clock()
+        self.screen = pygame.display.set_mode((1280, 720), pygame.RESIZABLE)
         pygame.display.set_caption("TEST EPIDEMIE")
-        self.Lm =gen_list_btp(5, "maison", 20, 50)
+        self.clock = pygame.time.Clock()
+        self.generer()
+
+    def generer(self):
+        self.map = Map(MAP_W, MAP_H, TILE_SIZE)
+
+        self.batiments = []
+        self.batiments += generer_batiments(self.map, 30, "maison", 8, 6)
+        self.batiments += generer_batiments(self.map, 5, "CC", 20, 14, 20) # les CC sont plus espacés des maisons et entre eux.
+
+        self.entity = []
+        self.entity += generer_entity(self.batiments, 1)
 
     def draw(self):
-        self.screen.fill((40, 40, 40))
-        draw_scr()
+        monde = self.map.image.copy()
+        
+        for b in self.batiments:
+            pygame.draw.rect(monde, b.couleur, b.rect_px(TILE_SIZE))
+        for c in self.entity:
+            pygame.draw.circle(monde, c.couleur, (c.x*TILE_SIZE, c.y*TILE_SIZE), 6) # 6 c'est le rayon des entités Théo, hein.
+        
+        self.screen.blit(pygame.transform.scale(monde, self.screen.get_size()), (0, 0))
+                               
 
     def run(self):
         running = True
-        regen=False
         while running:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
-                if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-                    self.map.graine = np.random.randint(0, 1_000_000); regen = True
-            if regen:
-                    self.map.generer()
-                    info = ""
-            self.draw()
+                elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+                    self.generer()
 
+            self.draw()
             pygame.display.flip()
             self.clock.tick(60)
 
 
-def gen_list_btp(nb, type, w, h,):
-    for i in range(nb):
-        a = Batiment(type, 0, 0, w, h) #Ils se démerdent après pour les coords.
-        Lbat.append(a)
-        a.collide(Lbat)
-    print(Lbat)
-    return Lbat
-
-def draw_scr():        
-        for i in Lbat:
-                
-                # Définir une couleur selon le type de bâtiment
-                if i.type == "maison":
-                    couleur = (100, 150, 200)  # Bleu pour les maisons
-                elif i.type == "CC":
-                    couleur = (200, 100, 100)
-                
-                # Calculer la position et la taille en tenant compte de tile_size
-                rect = (
-                    i.x * tile_size, 
-                    i.y * tile_size, 
-                    i.w * tile_size, 
-                    i.h * tile_size
-                )
-
-                # Dessiner le rectangle sur l'écran
-                pygame.draw.rect(game.screen, couleur, rect)
-                
-        # self.screen.blit(self.map.image, (0, 0))
-
-if __name__ == '__main__':
-    
+if __name__ == "__main__":
     pygame.init()
-    game= Game()
-    game.run()
+    Game().run()
+    pygame.quit()

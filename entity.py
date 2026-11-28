@@ -3,9 +3,26 @@ import numpy
 from dataclasses import dataclass
 
 @dataclass
-class entity:
-    id: str
-    type: str
-    effects: list
-    currentage: int
-    maxage: int
+class Entity: # J'ai commenté tout ce qui suit parceque je ne savais à quoi ça servait.
+    #id: str
+    #type: str
+    #effects: list
+    #currentage: int
+    #maxage: int
+    def __init__(self, x, y):
+        self.x = x 
+        self.y = y
+        self.couleur = (100, 150, 200)
+
+def generer_entity(Plu, densite = 1): # Pour générer les entités.
+    entity_list = []
+    for i in range (len(Plu)):
+        if Plu[i].type == "maison" :
+            for _ in range(0,densite):        
+                x = Plu[i].x + Plu[i].w/2
+                y = Plu[i].y + Plu[i].h/2
+
+                a = Entity(x, y)
+                entity_list.append(a)
+    return entity_list
+
