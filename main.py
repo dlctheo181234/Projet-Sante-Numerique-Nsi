@@ -1,6 +1,6 @@
 import pygame
 from btp import generer_batiments
-from entity import generer_entity
+from entity import *
 from mapgen import Map
 
 TILE_SIZE = 4
@@ -23,7 +23,8 @@ class Game:
 
         self.entity = []
         self.entity += generer_entity(self.batiments, 1)
-
+        for a in self.entity:
+            Entity.move(a)
     def draw(self):
         monde = self.map.image.copy()
         

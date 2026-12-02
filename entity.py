@@ -1,8 +1,7 @@
 import pygame
 import numpy
-from dataclasses import dataclass
+import random as rd
 
-@dataclass
 class Entity: # J'ai commenté tout ce qui suit parceque je ne savais à quoi ça servait.
     #id: str
     #type: str
@@ -13,6 +12,13 @@ class Entity: # J'ai commenté tout ce qui suit parceque je ne savais à quoi ç
         self.x = x 
         self.y = y
         self.couleur = (100, 150, 200)
+        self.clock = rd.randint(0,1000)
+
+    def move(self):
+        self.clock -= 1
+        if self.clock == 0:
+            self.x, self.y = rd.randint(0,1920), rd.randint(0,1080)
+
 
 def generer_entity(Plu, densite = 1): # Pour générer les entités.
     entity_list = []
