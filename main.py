@@ -23,8 +23,6 @@ class Game:
 
         self.entity = []
         self.entity += generer_entity(self.batiments, 1)
-        for a in self.entity:
-            Entity.move(a)
     def draw(self):
         monde = self.map.image.copy()
         
@@ -34,6 +32,8 @@ class Game:
             pygame.draw.circle(monde, c.couleur, (c.x*TILE_SIZE, c.y*TILE_SIZE), 6) # 6 c'est le rayon des entités Théo, hein.
         
         self.screen.blit(pygame.transform.scale(monde, self.screen.get_size()), (0, 0))
+        for a in self.entity:
+                    Entity.move(a, self.batiments)
                                
 
     def run(self):

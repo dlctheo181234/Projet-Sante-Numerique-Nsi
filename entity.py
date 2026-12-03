@@ -12,12 +12,14 @@ class Entity: # J'ai commenté tout ce qui suit parceque je ne savais à quoi ç
         self.x = x 
         self.y = y
         self.couleur = (100, 150, 200)
-        self.clock = rd.randint(0,1000)
+        self.clock = rd.randint(1,60)
 
-    def move(self):
+    def move(self, batiments):
         self.clock -= 1
         if self.clock == 0:
-            self.x, self.y = rd.randint(0,1920), rd.randint(0,1080)
+            bat = batiments[rd.randint(0, len(batiments))]  
+            self.x, self.y = bat.x, bat.y
+            self.clock = rd.randint(1,60)
 
 
 def generer_entity(Plu, densite = 1): # Pour générer les entités.
