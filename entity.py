@@ -11,7 +11,7 @@ class Entity: # J'ai commenté tout ce qui suit parceque je ne savais à quoi ç
     #effects: list
     #currentage: int
     #maxage: int
-    def __init__(self, x, y):
+    def __init__(self, x, y, property):
         self.x = x 
         self.y = y
         self.couleur = (100, 150, 200)
@@ -20,11 +20,14 @@ class Entity: # J'ai commenté tout ce qui suit parceque je ne savais à quoi ç
         self.speed = 2
         self.clock_interval = (60, 600)
         self.currentloc = None
+        self.property = property
 
-
+    def __str__(self):
+        return f"{self.x}, {self.y}, {self.target}, {self.property}"
 
     def reset_clock(self):
         self.clock = rd.randint(*self.clock_interval)
+
     def move(self, batiments):
         self.clock -= 1
         if self.clock == 0:
@@ -54,6 +57,6 @@ def generer_entity(Plu, densite = 1): # Pour générer les entités.
                 x = Plu[i].x + Plu[i].w/2
                 y = Plu[i].y + Plu[i].h/2
 
-                a = Entity(x, y)
+                a = Entity(x, y, Plu[i])
                 entity_list.append(a)
     return entity_list

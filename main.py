@@ -35,6 +35,7 @@ class Game:
         self.screen.blit(pygame.transform.scale(monde, self.screen.get_size()), (0, 0))
         for a in self.entity:
                     Entity.move(a, self.batiments)
+                    print(a)
                                
 
     def run(self):
