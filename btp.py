@@ -10,6 +10,8 @@ class Batiment:
         self.type = type
         self.x, self.y = x, y
         self.w, self.h = w, h
+        self.count=0
+        self.workers = []
 
         match self.type :
             case "maison" :
