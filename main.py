@@ -16,7 +16,7 @@ class Game:
 
     def generer(self):
         self.map = Map(MAP_W, MAP_H, TILE_SIZE)
-
+        self.jour = False
         self.batiments = []
         self.batiments += generer_batiments(self.map, 30, "maison", 8, 6)
         self.batiments += generer_batiments(self.map, 5, "CC", 20, 14, 20) # les CC sont plus espacés des maisons et entre eux.
@@ -34,10 +34,31 @@ class Game:
         
         self.screen.blit(pygame.transform.scale(monde, self.screen.get_size()), (0, 0))
         for a in self.entity:
-                    Entity.move(a, self.batiments)
-                    print(a)
-                               
+            Entity.move(a, self.batiments, self.jour)
 
+    def change_daycycle(self):
+        if self.check_currentloc()==0:
+            return False
+        elif self.check_currentloc()==1:
+            self.jour=True
+        elif self.check_currentloc()==2:
+            self.jour=False
+
+    def check_currentloc(self):
+        allhome=False
+        allwork=False
+        for i in self.entity:
+            if i.currentloc is None:
+                return 0
+            else:
+                if i.currentloc.type == "maison":
+                    allhome=True
+                else:
+                    allhome=False
+        if allhome:
+            return 1
+        else:
+            return 2
     def run(self):
         running = True
         while running:
@@ -46,7 +67,8 @@ class Game:
                     running = False
                 elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
                     self.generer()
-
+            self.change_daycycle()
+            print(self.jour)
             self.draw()
             pygame.display.flip()
             self.clock.tick(60)

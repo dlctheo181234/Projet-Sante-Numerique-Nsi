@@ -2,7 +2,7 @@ import pygame
 import numpy
 import random as rd
 import math
-
+import main
 
 
 class Entity: # J'ai commenté tout ce qui suit parceque je ne savais à quoi ça servait.
@@ -18,22 +18,25 @@ class Entity: # J'ai commenté tout ce qui suit parceque je ne savais à quoi ç
         self.clock = 60
         self.target = None
         self.speed = 2
-        self.clock_interval = (60, 600)
-        self.currentloc = None
+        self.currentloc = property
         self.property = property
+        self.is_at_work=False
 
     def __str__(self):
-        return f"{self.x}, {self.y}, {self.target}, {self.property}"
+        return f"{self.x}, {self.y}, {self.target}, {self.property}, {self.currentloc}"
 
-    def reset_clock(self):
-        self.clock = rd.randint(*self.clock_interval)
-
-    def move(self, batiments):
-        self.clock -= 1
-        if self.clock == 0:
+    def move(self, batiments, daycycle):
+        if daycycle and self.target is None:
             self.target = batiments[rd.randint(0, len(batiments)-1)]
-            self.clock = rd.randint(*self.clock_interval)
+            if self.is_at_work:
+                while self.target.type=="CC":
+                    self.target = batiments[rd.randint(0, len(batiments)-1)]
+            else:
+                while self.target.type=="maison":
+                    self.target = batiments[rd.randint(0, len(batiments)-1)]
+                
         if self.target is not None:
+            self.currentloc = None
             dx = (self.target.x + self.target.w/2) - self.x
             dy = (self.target.y + self.target.h/2) - self.y
             distance = math.hypot(dx, dy)
