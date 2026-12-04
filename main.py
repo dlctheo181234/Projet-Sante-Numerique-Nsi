@@ -5,7 +5,7 @@ from mapgen import Map
 
 TILE_SIZE = 4
 MAP_W, MAP_H = 480, 270  # en cases -> 1920 x 1080 pixels
-
+REPOS = 60*5
 
 class Game:
     def __init__(self):
@@ -23,6 +23,7 @@ class Game:
 
         self.entity = []
         self.entity += generer_entity(self.batiments, 1)
+
     def draw(self):
         monde = self.map.image.copy()
         
