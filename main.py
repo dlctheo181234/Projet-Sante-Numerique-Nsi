@@ -24,7 +24,7 @@ class Game:
         self.batiments += generer_batiments(self.map, 5, "CC", 20, 20, 20) # les CC sont plus espacés des maisons et entre eux & les 2 premiers 20 permettent de faire aller les Gugus au milieu (je ne sais pas pourquoi, c'est ton truc de ciblage Théo qui doit être faire les choses d'une certaine manière).
 
         self.entity = []
-        self.entity += generer_entity(self.batiments, 1)
+        self.entity += generer_entity(self.batiments, 2)
 
     def draw(self):
         monde = self.map.image.copy()

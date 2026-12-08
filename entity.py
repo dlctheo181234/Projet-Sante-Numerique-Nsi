@@ -32,7 +32,7 @@ class Entity:
         self.place = 0  # numéro de sa place quand il est dans un bâtiment
 
         image_spr = pygame.image.load("Assets/Gugus_sains.png").convert_alpha()
-        image_spr = pygame.transform.scale(image_spr, (20, 20)) #On modifie la taille des Gugus ici.
+        image_spr = pygame.transform.scale(image_spr, (25, 25)) #On modifie la taille des Gugus ici.
         self.sprite = image_spr
 
     def __str__(self):
