@@ -10,7 +10,9 @@ REPOS = 60*5
 
 class Game:
     def __init__(self):
-        self.screen = pygame.display.set_mode((1280, 720), pygame.RESIZABLE)
+        logo = pygame.image.load("Assets/Gugus_sains.png")
+        self.screen = pygame.display.set_mode((1280, 720), pygame.RESIZABLE, )
+        pygame.display.set_icon(logo)
         pygame.display.set_caption("Gugus Epidemie")
         self.clock = pygame.time.Clock()
         self.generer()
