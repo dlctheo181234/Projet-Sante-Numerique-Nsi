@@ -35,6 +35,9 @@ class Entity:
         self.state = SAIN
         self.place = 0  # numéro de sa place quand il est dans un bâtiment
 
+        self.sprite = pygame.transform.scale(
+            pygame.image.load("Assets/Gugus_sains.png").convert_alpha(), (25, 25)
+        )  # On modifie la taille des Gugus ici.
         #Pour les sprites : 
         SPR_SAIN = pygame.image.load("Assets/Gugus_sains.png").convert_alpha()
         SPR_SAIN = pygame.transform.scale(SPR_SAIN, (25, 25))  # On modifie la taille des Gugus ici.
@@ -47,6 +50,11 @@ class Entity:
 
     def __str__(self):
         return f"{self.x}, {self.y}, {self.target}, {self.property}, {self.currentloc}"
+
+    def infect(self, virus):
+        self.state = INFECTED
+        self.virus = virus
+
     
     def move(self, batiments, daycycle):
         if self.target is None:
@@ -59,7 +67,7 @@ class Entity:
             self._entrer(self.target)
 
     def _choisir_cible(self, batiments, daycycle):
-        """Renvoie le batiment à rejoindre, ou None si le sujet est déjà au bon endroit."""
+        """Renvoie le batiment à rejoindre, ou None si le GUGUS est déjà au bon endroit"""
         if daycycle:
             if getattr(self.currentloc, "type", None) == "CC":
                 return None

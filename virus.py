@@ -1,12 +1,12 @@
-import pygame
-import random as rd
-from entity import *
-from main import *
+from entity import Entity
+from main import Game
+
 
 class Virus:
     def __init__(self, host=None):
         self.host = host
         self.type = "VIRUS"
 
-    def infect(self, new_host):
-        new_host.state = 1
+    def infect(self, new_host: Entity, game: Game):
+        new_host.infect(self.type)
+        game.number_infected += 1
