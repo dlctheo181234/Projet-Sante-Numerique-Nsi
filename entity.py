@@ -1,6 +1,5 @@
 import math
 import random as rd
-
 import pygame
 
 TILE_SIZE = 4  # même valeur que dans main.py
@@ -12,7 +11,6 @@ INFECTED = 1
 MORT = 2
 GUERIR = 3
 
-
 def position_place(batiment, place):
     """Position (en cases) de la place n° `place` : on remplit le bâtiment ligne par ligne,
     de gauche à droite, en partant du coin haut-gauche de son sprite."""
@@ -23,7 +21,6 @@ def position_place(batiment, place):
     x0 = batiment.x + batiment.w / 2 - larg / 2 + ESPACE / 2
     y0 = batiment.y + batiment.h / 2 - haut / 2 + ESPACE / 2
     return x0 + col * ESPACE, y0 + ligne * ESPACE
-
 
 class Entity:
     def __init__(self, x, y, property):
@@ -38,13 +35,19 @@ class Entity:
         self.state = SAIN
         self.place = 0  # numéro de sa place quand il est dans un bâtiment
 
-        image_spr = pygame.image.load("Assets/Gugus_sains.png").convert_alpha()
-        image_spr = pygame.transform.scale(image_spr, (25, 25))  # On modifie la taille des Gugus ici.
-        self.sprite = image_spr
+        #Pour les sprites : 
+        SPR_SAIN = pygame.image.load("Assets/Gugus_sains.png").convert_alpha()
+        SPR_SAIN = pygame.transform.scale(SPR_SAIN, (25, 25))  # On modifie la taille des Gugus ici.
+        SPR_INFECTED = pygame.image.load("Assets/Gugus_infected.png").convert_alpha()
+        SPR_INFECTED = pygame.transform.scale(SPR_INFECTED, (25, 25))  # On modifie la taille des Gugus ici.
+
+        self.L_spr = [SPR_SAIN, SPR_INFECTED] #L'index des var. correspond au numéro de la macro dont l'état est associé au sprite.
+
+        self.sprite = self.L_spr[0]
 
     def __str__(self):
         return f"{self.x}, {self.y}, {self.target}, {self.property}, {self.currentloc}"
-
+    
     def move(self, batiments, daycycle):
         if self.target is None:
             self.target = self._choisir_cible(batiments, daycycle)
@@ -90,7 +93,9 @@ class Entity:
         self.currentloc = batiment
         self.target = None
 
-
+    def _update_state(self):
+        self.sprite = self.L_spr[self.state]
+        
 def generer_entity(plu, densite=1):  # Pour générer les entités.
     entity_list = []
     for i in range(len(plu)):  # PLU = plan local d'urbanisme

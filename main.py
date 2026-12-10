@@ -5,7 +5,7 @@ from entity import Entity, generer_entity
 from mapgen import Map
 
 TILE_SIZE = 4
-MAP_W, MAP_H = 480, 270  # en cases -> 1920 x 1080 pixels
+MAP_W, MAP_H = 480, 270
 REPOS = 60 * 5
 
 
@@ -39,6 +39,9 @@ class Game:
 
     def draw(self):
         monde = self.map.image.copy()
+        # Met à jour l'état des entités (et donc leur sprite) :
+        for a in self.entity :
+            a._update_state()
 
         # Chaque sprite est centré sur sa position : le centre du bâtiment pour les bâtiments,
         # et (x, y) pour les Gugus, qui visent justement le centre des bâtiments.
