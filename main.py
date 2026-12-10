@@ -15,6 +15,8 @@ class Game:
         pygame.display.set_icon(logo)
         pygame.display.set_caption("Gugus Epidemie")
         self.clock = pygame.time.Clock()
+        self.jour_compteur = 0
+        self.number_infected = 0
         self.generer()
 
     def generer(self):
@@ -27,6 +29,7 @@ class Game:
 
         self.entity = []
         self.entity += generer_entity(self.batiments, 2)
+        self.entity[0].state = 1
 
     def draw(self):
         monde = self.map.image.copy()
@@ -41,14 +44,23 @@ class Game:
             centre = (round(c.x * TILE_SIZE), round(c.y * TILE_SIZE))
             monde.blit(c.sprite, c.sprite.get_rect(center=centre))
         
-        self.screen.blit(pygame.transform.scale(monde, self.screen.get_size()), (0, 0))
         for a in self.entity:
             Entity.move(a, self.batiments, self.jour)
+
+        police = pygame.font.SysFont("arial", 36)
+        texte_surface = police.render("Jour : " + str(self.jour_compteur), True, (255, 255, 255))
+
+        monde.blit(texte_surface, (20, 20))
+        pygame.display.flip()
+
+        self.screen.blit(pygame.transform.scale(monde, self.screen.get_size()), (0, 0))
 
     def change_daycycle(self):
         loc = self.check_currentloc()
         if (loc == "maison" and not self.jour) or (loc == "CC" and self.jour):
             self.attente += 1
+            if self.attente == REPOS//2 and not self.jour:
+                self.jour_compteur += 1
             if self.attente >= REPOS:
                 self.jour = not self.jour
                 self.attente = 0

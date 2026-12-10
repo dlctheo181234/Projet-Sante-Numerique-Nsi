@@ -6,6 +6,11 @@ import math
 TILE_SIZE = 4  # même valeur que dans main.py
 ESPACE = 5     # écart entre deux Gugus, en cases (5 cases = 20 px = taille d'un Gugus)
 
+#State of infection in Gugus :
+SAIN = 0
+INFECTED = 1 
+MORT = 2
+GUERIR = 3
 
 def position_place(batiment, place):
     """Position (en cases) de la place n° `place` : on remplit le bâtiment ligne par ligne,
@@ -29,6 +34,7 @@ class Entity:
         self.speed = 2
         self.currentloc = property
         self.property = property
+        self.state = SAIN
         self.place = 0  # numéro de sa place quand il est dans un bâtiment
 
         image_spr = pygame.image.load("Assets/Gugus_sains.png").convert_alpha()
@@ -71,7 +77,7 @@ class Entity:
 
 def generer_entity(Plu, densite = 1): # Pour générer les entités.
     entity_list = []
-    for i in range (len(Plu)):
+    for i in range (len(Plu)): # PLU = plan local d'urbanisme
         if Plu[i].type == "maison" :
             for _ in range(0,densite):        
                 x = Plu[i].x + Plu[i].w/2
