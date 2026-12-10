@@ -1,17 +1,21 @@
 import pygame
-from btp import *
-from entity import *
+
+from btp import generer_batiments
+from entity import Entity, generer_entity
 from mapgen import Map
-import random as rd
 
 TILE_SIZE = 4
 MAP_W, MAP_H = 480, 270  # en cases -> 1920 x 1080 pixels
-REPOS = 60*5
+REPOS = 60 * 5
+
 
 class Game:
     def __init__(self):
         logo = pygame.image.load("Assets/Gugus_sains.png")
-        self.screen = pygame.display.set_mode((1280, 720), pygame.RESIZABLE, )
+        self.screen = pygame.display.set_mode(
+            (1280, 720),
+            pygame.RESIZABLE,
+        )
         pygame.display.set_icon(logo)
         pygame.display.set_caption("Gugus Epidemie")
         self.clock = pygame.time.Clock()
@@ -25,7 +29,9 @@ class Game:
         self.attente = 0
         self.batiments = []
         self.batiments += generer_batiments(self.map, 30, "maison", 20, 20)
-        self.batiments += generer_batiments(self.map, 5, "CC", 20, 20, 20) # les CC sont plus espacés des maisons et entre eux & les 2 premiers 20 permettent de faire aller les Gugus au milieu (je ne sais pas pourquoi, c'est ton truc de ciblage Théo qui doit être faire les choses d'une certaine manière).
+        self.batiments += generer_batiments(
+            self.map, 5, "CC", 20, 20, 20
+        )  # les CC sont plus espacés des maisons et entre eux & les 2 premiers 20 permettent de faire aller les Gugus au milieu (je ne sais pas pourquoi, c'est ton truc de ciblage Théo qui doit être faire les choses d'une certaine manière).
 
         self.entity = []
         self.entity += generer_entity(self.batiments, 2)
@@ -33,7 +39,7 @@ class Game:
 
     def draw(self):
         monde = self.map.image.copy()
-        
+
         # Chaque sprite est centré sur sa position : le centre du bâtiment pour les bâtiments,
         # et (x, y) pour les Gugus, qui visent justement le centre des bâtiments.
         for b in self.batiments:
@@ -43,7 +49,7 @@ class Game:
         for c in self.entity:
             centre = (round(c.x * TILE_SIZE), round(c.y * TILE_SIZE))
             monde.blit(c.sprite, c.sprite.get_rect(center=centre))
-        
+
         for a in self.entity:
             Entity.move(a, self.batiments, self.jour)
 
@@ -59,7 +65,7 @@ class Game:
         loc = self.check_currentloc()
         if (loc == "maison" and not self.jour) or (loc == "CC" and self.jour):
             self.attente += 1
-            if self.attente == REPOS//2 and not self.jour:
+            if self.attente == REPOS // 2 and not self.jour:
                 self.jour_compteur += 1
             if self.attente >= REPOS:
                 self.jour = not self.jour
