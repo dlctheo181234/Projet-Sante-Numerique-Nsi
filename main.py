@@ -65,7 +65,7 @@ class Game:
         self.screen.blit(pygame.transform.scale(monde, self.screen.get_size()), (0, 0))
 
     def change_daycycle(self):
-        loc = self.check_currentloc()
+        loc = self.check_allloc()
         if (loc == "maison" and not self.jour) or (loc == "CC" and self.jour):
             self.attente += 1
             if self.attente == REPOS // 2 and not self.jour:
@@ -76,7 +76,7 @@ class Game:
         else:
             self.attente = 0
 
-    def check_currentloc(self):
+    def check_allloc(self):
         if all(e.currentloc is e.property for e in self.entity):
             return "maison"
         if all(e.currentloc is not None and e.currentloc.type == "CC" for e in self.entity):
