@@ -47,32 +47,48 @@ class Entity:
 
     def move(self, batiments, daycycle):
         if self.target is None:
-            if daycycle and (self.currentloc is None or self.currentloc.type != "CC"):
-                cc = [b for b in batiments if b.type == "CC"]
-                if cc:
-                    self.target = rd.choice(cc)
-            elif not daycycle and self.currentloc is not self.property:
-                self.target = self.property
+            self.target = self._choisir_cible(batiments, daycycle)
+        if self.target is None:
+            return  # déjà au bon endroit (ou aucun CC disponible)
 
-        if self.target is not None:
-            if self.currentloc is not None and self in self.currentloc.workers:
-                self.currentloc.workers.remove(self)  # on libère sa place
-            self.currentloc = None
-            dx = (self.target.x + self.target.w / 2) - self.x
-            dy = (self.target.y + self.target.h / 2) - self.y
-            distance = math.hypot(dx, dy)
-            if distance > self.speed:
-                self.x += (dx / distance) * self.speed
-                self.y += (dy / distance) * self.speed
-            else:
-                prises = {g.place for g in self.target.workers}
-                self.place = 0
-                while self.place in prises:
-                    self.place += 1
-                self.x, self.y = position_place(self.target, self.place)
-                self.target.workers.append(self)
-                self.currentloc = self.target
-                self.target = None
+        self._quitter_lieu()
+        if self._goto(self.target):
+            self._entrer(self.target)
+
+    def _choisir_cible(self, batiments, daycycle):
+        """Renvoie le batiment à rejoindre, ou None si le sujet est déjà au bon endroit."""
+        if daycycle:
+            if getattr(self.currentloc, "type", None) == "CC":
+                return None
+            cc = [b for b in batiments if b.type == "CC"]
+            return rd.choice(cc) if cc else None
+        return None if self.currentloc is self.property else self.property
+
+    def _quitter_lieu(self):
+        lieu = self.currentloc
+        if lieu is not None and self in lieu.workers:
+            lieu.workers.remove(self)  # on libère sa place
+        self.currentloc = None
+
+    def _goto(self, batiment):
+        dx = batiment.x + batiment.w / 2 - self.x
+        dy = batiment.y + batiment.h / 2 - self.y
+        distance = math.hypot(dx, dy)
+        if distance <= self.speed:
+            return True
+        self.x += dx / distance * self.speed
+        self.y += dy / distance * self.speed
+        return False
+
+    def _entrer(self, batiment):
+        prises = {g.place for g in batiment.workers}
+        self.place = min(
+            set(range(len(prises) + 1)) - prises
+        )  # plus petit indice libre set() ensemble pad repetition pas d'ordre
+        self.x, self.y = position_place(batiment, self.place)
+        batiment.workers.append(self)
+        self.currentloc = batiment
+        self.target = None
 
 
 def generer_entity(plu, densite=1):  # Pour générer les entités.
