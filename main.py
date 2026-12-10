@@ -40,7 +40,7 @@ class Game:
     def draw(self):
         monde = self.map.image.copy()
         # Met à jour l'état des entités (et donc leur sprite) :
-        for a in self.entity :
+        for a in self.entity:
             a._update_state()
 
         # Chaque sprite est centré sur sa position : le centre du bâtiment pour les bâtiments,
