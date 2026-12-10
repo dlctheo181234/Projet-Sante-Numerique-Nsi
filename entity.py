@@ -35,16 +35,13 @@ class Entity:
         self.state = SAIN
         self.place = 0  # numéro de sa place quand il est dans un bâtiment
 
-        self.sprite = pygame.transform.scale(
-            pygame.image.load("Assets/Gugus_sains.png").convert_alpha(), (25, 25)
-        )  # On modifie la taille des Gugus ici.
         #Pour les sprites : 
-        SPR_SAIN = pygame.image.load("Assets/Gugus_sains.png").convert_alpha()
-        SPR_SAIN = pygame.transform.scale(SPR_SAIN, (25, 25))  # On modifie la taille des Gugus ici.
-        SPR_INFECTED = pygame.image.load("Assets/Gugus_infected.png").convert_alpha()
-        SPR_INFECTED = pygame.transform.scale(SPR_INFECTED, (25, 25))  # On modifie la taille des Gugus ici.
+        self.spr_sain = pygame.image.load("Assets/Gugus_sains.png").convert_alpha()
+        self.spr_sain = pygame.transform.scale(self.spr_sain, (25, 25))  # On modifie la taille des Gugus ici.
+        self.spr_infected = pygame.image.load("Assets/Gugus_infected.png").convert_alpha()
+        self.spr_infected = pygame.transform.scale(self.spr_infected, (25, 25))  # On modifie la taille des Gugus ici.
 
-        self.L_spr = [SPR_SAIN, SPR_INFECTED] #L'index des var. correspond au numéro de la macro dont l'état est associé au sprite.
+        self.L_spr = [self.spr_sain, self.spr_infected] #L'index des var. correspond au numéro de la macro dont l'état est associé au sprite.
 
         self.sprite = self.L_spr[0]
 
