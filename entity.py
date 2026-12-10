@@ -45,6 +45,10 @@ class Entity:
     def __str__(self):
         return f"{self.x}, {self.y}, {self.target}, {self.property}, {self.currentloc}"
 
+    def infect(self, virus):
+        self.state = INFECTED
+        self.virus = virus
+
     def move(self, batiments, daycycle):
         if self.target is None:
             self.target = self._choisir_cible(batiments, daycycle)
@@ -56,7 +60,7 @@ class Entity:
             self._entrer(self.target)
 
     def _choisir_cible(self, batiments, daycycle):
-        """Renvoie le batiment à rejoindre, ou None si le sujet est déjà au bon endroit."""
+        """Renvoie le batiment à rejoindre, ou None si le GUGUS est déjà au bon endroit"""
         if daycycle:
             if getattr(self.currentloc, "type", None) == "CC":
                 return None
