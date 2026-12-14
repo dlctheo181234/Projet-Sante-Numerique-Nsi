@@ -27,6 +27,7 @@ def position_place(batiment, place):
 
 class Entity:
     instances = []
+
     def __init__(self, x, y, property):
         Entity.instances.append(self)
         self.x = x
@@ -107,6 +108,10 @@ class Entity:
 
     def _update_state(self):
         self.sprite = self.L_spr[self.state]
+
+    @classmethod
+    def get_attribute_of_all_instances(cls, attribute: str) -> list[int | str | object]:
+        return [getattr(instance, attribute) for instance in cls.instances]
 
 
 def generer_entity(plu, densite=1):  # Pour générer les entités.
