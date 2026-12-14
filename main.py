@@ -1,8 +1,11 @@
+import random as rd
+
 import pygame
 
 from btp import generer_batiments
 from entity import Entity, generer_entity
 from mapgen import Map
+from virus import Virus
 
 TILE_SIZE = 4
 MAP_W, MAP_H = 480, 270
@@ -19,11 +22,14 @@ class Game:
         pygame.display.set_icon(logo)
         pygame.display.set_caption("Gugus Epidemie")
         self.clock = pygame.time.Clock()
+        self.police = pygame.font.SysFont("arial", 36)  # créée une seule fois, pas à chaque frame
         self.jour_compteur = 0
         self.number_infected = 0
         self.generer()
 
     def generer(self):
+        self.number_infected, self.jour_compteur = 0, 0
+        Entity.instances.clear()
         self.map = Map(MAP_W, MAP_H, TILE_SIZE)
         self.jour = False
         self.attente = 0
@@ -33,15 +39,20 @@ class Game:
             self.map, 5, "CC", 20, 20, 20
         )  # les CC sont plus espacés des maisons et entre eux & les 2 premiers 20 permettent de faire aller les Gugus au milieu (je ne sais pas pourquoi, c'est ton truc de ciblage Théo qui doit être faire les choses d'une certaine manière).
 
-        self.entity = []
-        self.entity += generer_entity(self.batiments, 2)
-        self.entity[0].state = 1
+        generer_entity(self.batiments, 2)
+        self.entity = Entity.instances
+        Virus().infect(rd.choice(self.entity), self)
+
+    def update(self):
+        """Logique du jeu : cycle jour/nuit, déplacements et état des Gugus."""
+        self.change_daycycle()
+        for a in self.entity:
+            a.move(self.batiments, self.jour)
+            a.update_state()  # met à jour le sprite selon l'état d'infection
 
     def draw(self):
+        """Affichage uniquement : ne modifie rien dans la simulation."""
         monde = self.map.image.copy()
-        # Met à jour l'état des entités (et donc leur sprite) :
-        for a in self.entity:
-            a._update_state()
 
         # Chaque sprite est centré sur sa position : le centre du bâtiment pour les bâtiments,
         # et (x, y) pour les Gugus, qui visent justement le centre des bâtiments.
@@ -53,14 +64,8 @@ class Game:
             centre = (round(c.x * TILE_SIZE), round(c.y * TILE_SIZE))
             monde.blit(c.sprite, c.sprite.get_rect(center=centre))
 
-        for a in self.entity:
-            Entity.move(a, self.batiments, self.jour)
-
-        police = pygame.font.SysFont("arial", 36)
-        texte_surface = police.render("Jour : " + str(self.jour_compteur), True, (255, 255, 255))
-
+        texte_surface = self.police.render("Jour : " + str(self.jour_compteur), True, (255, 255, 255))
         monde.blit(texte_surface, (20, 20))
-        pygame.display.flip()
 
         self.screen.blit(pygame.transform.scale(monde, self.screen.get_size()), (0, 0))
 
@@ -91,7 +96,7 @@ class Game:
                     running = False
                 elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
                     self.generer()
-            self.change_daycycle()
+            self.update()
             self.draw()
             pygame.display.flip()
             self.clock.tick(60)

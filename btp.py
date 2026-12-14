@@ -1,4 +1,5 @@
 import random
+
 import pygame
 
 # Les listes qui vont contenir les images :

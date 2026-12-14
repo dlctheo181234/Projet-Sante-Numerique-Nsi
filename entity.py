@@ -7,6 +7,7 @@ TILE_SIZE = 4  # même valeur que dans main.py
 ESPACE = 5  # écart entre deux Gugus, en cases (5 cases = 20 px = taille d'un Gugus)
 
 # State of infection in Gugus :
+
 SAIN = 0
 INFECTED = 1
 MORT = 2
@@ -57,9 +58,9 @@ class Entity:
     def __str__(self):
         return f"{self.x}, {self.y}, {self.target}, {self.property}, {self.currentloc}"
 
-    def infect(self, virus):
+    def infect(self, virus=None):
         self.state = INFECTED
-        self.virus = virus
+        self.virus = virus  # l'objet Virus qui l'a infecté (None pour le patient zéro)
 
     def move(self, batiments, daycycle):
         if self.target is None:
@@ -106,22 +107,21 @@ class Entity:
         self.currentloc = batiment
         self.target = None
 
-    def _update_state(self):
+    def update_state(self):
         self.sprite = self.L_spr[self.state]
 
     @classmethod
     def get_attribute_of_all_instances(cls, attribute: str) -> list[int | str | object]:
-        return [getattr(instance, attribute) for instance in cls.instances]
+        if not isinstance(attribute, str) or not attribute:
+            raise ValueError("Attribute Name must not be an empty string")
+        if attribute.startswith("_"):
+            raise PermissionError(f"Acces to private attribute in not allowed : {attribute}")
+        return [getattr(instance, attribute) for instance in cls.instances if hasattr(instance, attribute)]
 
 
-def generer_entity(plu, densite=1):  # Pour générer les entités.
-    entity_list = []
-    for i in range(len(plu)):  # PLU = plan local d'urbanisme
-        if plu[i].type == "maison":
+def generer_entity(plu, densite=1) -> None:
+    for maison in plu:
+        if maison.type == "maison":
             for _ in range(densite):
-                x = plu[i].x + plu[i].w / 2
-                y = plu[i].y + plu[i].h / 2
-
-                a = Entity(x, y, plu[i])
-                entity_list.append(a)
-    return entity_list
+                gugus = Entity(maison.x, maison.y, maison)
+                gugus._entrer(maison)  # lui donne une place libre + l'inscrit dans maison.workers
