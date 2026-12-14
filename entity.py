@@ -26,7 +26,9 @@ def position_place(batiment, place):
 
 
 class Entity:
+    instances = []
     def __init__(self, x, y, property):
+        Entity.instances.append(self)
         self.x = x
         self.y = y
         # self.couleur = (100, 150, 200)
