@@ -1,7 +1,7 @@
 import math
-import random as rd
-
+import typing
 import pygame
+import random as rd
 
 TILE_SIZE = 4  # même valeur que dans main.py
 ESPACE = 5  # écart entre deux Gugus, en cases (5 cases = 20 px = taille d'un Gugus)
@@ -27,7 +27,7 @@ def position_place(batiment, place):
 
 
 class Entity:
-    instances = []
+    instances: typing.ClassVar[list] = []
 
     def __init__(self, x, y, property):
         Entity.instances.append(self)
