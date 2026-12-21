@@ -24,10 +24,15 @@ class Game:
         self.police = pygame.font.SysFont("arial", 36)  # créée une seule fois, pas à chaque frame
         self.jour_compteur = 0
         self.number_infected = 0
+        self.page = False # False = simulation / True = graphe.
         self.generer()
 
         #Initialise les virus :
         self.virus0 = Virus(BACTERIE0[0])
+
+        #Pour le bouton :
+        self.texte_evol = self.police.render("Voir l'évolution", True, (20, 220, 20))
+        self.rect_evol = self.texte_evol.get_rect(bottomright=(self.screen.width - 10, self.screen.height - 5))
 
     def generer(self):
         self.number_infected, self.jour_compteur = 0, 0
@@ -37,9 +42,7 @@ class Game:
         self.attente = 0
         self.batiments = []
         self.batiments += generer_batiments(self.map, 30, "maison", 20, 20)
-        self.batiments += generer_batiments(
-            self.map, 5, "CC", 20, 20, 20
-        )  # les CC sont plus espacés des maisons et entre eux & les 2 premiers 20 permettent de faire aller les Gugus au milieu (je ne sais pas pourquoi, c'est ton truc de ciblage Théo qui doit être faire les choses d'une certaine manière).
+        self.batiments += generer_batiments(self.map, 5, "CC", 20, 20, 20)  # les CC sont plus espacés des maisons et entre eux & les 2 premiers 20 permettent de faire aller les Gugus au milieu (je ne sais pas pourquoi, c'est ton truc de ciblage Théo qui doit être faire les choses d'une certaine manière).
 
         generer_entity(self.batiments, 2)
         self.entity = Entity.instances
@@ -54,21 +57,28 @@ class Game:
     def draw(self):
         """Affichage uniquement : ne modifie rien dans la simulation."""
         monde = self.map.image.copy()
+        if not self.page:
+            # Chaque sprite est centré sur sa position : le centre du bâtiment pour les bâtiments,
+            # et (x, y) pour les Gugus, qui visent justement le centre des bâtiments.
+            for b in self.batiments:
+                zone = pygame.Rect(b.rect_px(TILE_SIZE))
+                monde.blit(b.sprite, b.sprite.get_rect(center=zone.center))
 
-        # Chaque sprite est centré sur sa position : le centre du bâtiment pour les bâtiments,
-        # et (x, y) pour les Gugus, qui visent justement le centre des bâtiments.
-        for b in self.batiments:
-            zone = pygame.Rect(b.rect_px(TILE_SIZE))
-            monde.blit(b.sprite, b.sprite.get_rect(center=zone.center))
+            for c in self.entity:
+                centre = (round(c.x * TILE_SIZE), round(c.y * TILE_SIZE))
+                monde.blit(c.sprite, c.sprite.get_rect(center=centre))
 
-        for c in self.entity:
-            centre = (round(c.x * TILE_SIZE), round(c.y * TILE_SIZE))
-            monde.blit(c.sprite, c.sprite.get_rect(center=centre))
-
-        texte_surface = self.police.render("Jour : " + str(self.jour_compteur), True, (255, 255, 255))
-        monde.blit(texte_surface, (20, 20))
-
+            texte_surface = self.police.render("Jour : " + str(self.jour_compteur), True, (255, 255, 255))
+            monde.blit(texte_surface, (20, 20))
+        else :
+            h=h
+        
+    
+        # On affiche d'abord le monde redimensionné
         self.screen.blit(pygame.transform.scale(monde, self.screen.get_size()), (0, 0))
+        
+        # Puis on colle le texte cliquable par-dessus (sans bouton, juste le texte)
+        self.screen.blit(self.texte_evol, self.rect_evol)
 
     def change_daycycle(self):
         loc = self.check_allloc()
@@ -105,10 +115,23 @@ class Game:
                     running = False
                 elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
                     self.generer()
+
+                #Ces 2 parties sont ensembles, mettre les autres elifs avant ce message.
+                elif self.rect_evol.collidepoint(pygame.mouse.get_pos()):
+                        self.texte_evol = self.police.render("Voir l'évolution", True, (30, 255, 30))
+                        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                            self.page = not self.page
+                else: 
+                    self.texte_evol = self.police.render("Voir l'évolution", True, (20, 220, 20))
+                        
             self.update()
+            self.evolution()
             self.draw()
             pygame.display.flip()
             self.clock.tick(60)
+
+    def evolution(self):
+        return
 
 
 if __name__ == "__main__":
