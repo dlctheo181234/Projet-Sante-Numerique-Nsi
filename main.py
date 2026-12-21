@@ -5,12 +5,11 @@ import pygame
 from btp import generer_batiments
 from entity import Entity, generer_entity
 from mapgen import Map
-from virus import Virus
+from virus import *
 
 TILE_SIZE = 4
 MAP_W, MAP_H = 480, 270
 REPOS = 60 * 5
-
 
 class Game:
     def __init__(self):
@@ -41,7 +40,6 @@ class Game:
 
         generer_entity(self.batiments, 2)
         self.entity = Entity.instances
-        Virus().infect(rd.choice(self.entity), self)
 
     def update(self):
         """Logique du jeu : cycle jour/nuit, déplacements et état des Gugus."""
@@ -74,7 +72,13 @@ class Game:
         if (loc == "maison" and not self.jour) or (loc == "CC" and self.jour):
             self.attente += 1
             if self.attente == REPOS // 2 and not self.jour:
-                self.jour_compteur += 1
+                if self.jour_compteur == 1: # C'est le premier jour, donc on infecte.
+                    Virus().infect(rd.choice(self.entity), self)
+                else :
+                    infection(self.entity)
+                if not self.jour :
+                    self.jour_compteur += 1
+                
             if self.attente >= REPOS:
                 self.jour = not self.jour
                 self.attente = 0

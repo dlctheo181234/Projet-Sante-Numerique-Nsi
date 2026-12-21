@@ -30,3 +30,7 @@ class Virus:
         new_host.infect(self)
         game.number_infected += 1
         return True
+
+
+def infection(L_entity):
+ return    

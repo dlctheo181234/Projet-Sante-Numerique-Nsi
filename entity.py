@@ -60,7 +60,7 @@ class Entity:
 
     def infect(self, virus=None):
         self.state = INFECTED
-        self.virus = virus  # l'objet Virus qui l'a infecté (None pour le patient zéro)
+        self.virus = virus  # l'objet Virus qui l'a infecté (None pour le patient zéro) 
 
     def move(self, batiments, daycycle):
         if self.target is None:
