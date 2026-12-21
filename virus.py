@@ -1,5 +1,5 @@
 from __future__ import annotations
-
+import random as rd
 from typing import TYPE_CHECKING
 
 from entity import SAIN
@@ -11,11 +11,12 @@ if TYPE_CHECKING:
     from main import Game
 
 REPOS = 300
+#Taux de transmission, [rajouter des params. après]
+BACTERIE0 = [0.1]
 
 class Virus:
-    def __init__(self, contamination_multiplier=1, contamination_probability=0.5, type="base", host=None):
-        self.cont_mult = contamination_multiplier #how many people in each contamination cycle will be infected.
-        self.cont_prob = contamination_probability #how likely the cotamination cycle will be triggered.
+    def __init__(self, contamination_probability=0.5, type="base", host=None):
+        self.C_proba = contamination_probability #Taux de transmission 
         self.host = host
         self.type = type
         match type:
@@ -32,5 +33,15 @@ class Virus:
         return True
 
 
-def infection(L_entity):
- return    
+def infection(L_entity, Game):
+    """Vérifie l'ensemble des virus effectifs et simule les contaminations."""
+    for i in L_entity :
+        if i.virus != None: #Si déjà infecté par un virus.
+            bat = i.currentloc
+            for j in bat.workers: #Regarde tout ceux ce trouvant dans le même bâtiment, pour éventuellement les infecter.
+                print(j)
+                if j is i :
+                    print("je suis moi")
+                    continue
+                elif rd.randint(0, 100)/100 > i.virus.C_proba: #Je ne sais pas pourquoi, mais rd.random(1) ne marchait pas.
+                    i.virus.infect(j, Game)

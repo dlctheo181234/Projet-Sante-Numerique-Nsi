@@ -33,7 +33,6 @@ class Entity:
         Entity.instances.append(self)
         self.x = x
         self.y = y
-        # self.couleur = (100, 150, 200)
         self.clock = 60
         self.target = None
         self.speed = 2
@@ -41,6 +40,7 @@ class Entity:
         self.property = property
         self.state = SAIN
         self.place = 0  # numéro de sa place quand il est dans un bâtiment
+        self.virus = None #Pas de virus.
 
         # Pour les sprites :
         self.spr_sain = pygame.image.load("Assets/Gugus_sains.png").convert_alpha()
@@ -60,7 +60,7 @@ class Entity:
 
     def infect(self, virus=None):
         self.state = INFECTED
-        self.virus = virus  # l'objet Virus qui l'a infecté (None pour le patient zéro) 
+        self.virus = virus
 
     def move(self, batiments, daycycle):
         if self.target is None:

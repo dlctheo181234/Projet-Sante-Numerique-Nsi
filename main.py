@@ -9,7 +9,7 @@ from virus import *
 
 TILE_SIZE = 4
 MAP_W, MAP_H = 480, 270
-REPOS = 60 * 5
+REPOS = 60 * 4
 
 class Game:
     def __init__(self):
@@ -25,6 +25,9 @@ class Game:
         self.jour_compteur = 0
         self.number_infected = 0
         self.generer()
+
+        #Initialise les virus :
+        self.virus0 = Virus(BACTERIE0[0])
 
     def generer(self):
         self.number_infected, self.jour_compteur = 0, 0
@@ -71,16 +74,18 @@ class Game:
         loc = self.check_allloc()
         if (loc == "maison" and not self.jour) or (loc == "CC" and self.jour):
             self.attente += 1
-            if self.attente == REPOS // 2 and not self.jour:
-                if self.jour_compteur == 1: # C'est le premier jour, donc on infecte.
-                    Virus().infect(rd.choice(self.entity), self)
+            if self.attente == REPOS // 2 :
+                if self.jour_compteur == 1 and not self.jour: # C'est le premier jour, au crépuscule, donc on infecte.
+                    self.virus0.infect(rd.choice(self.entity), self)
                 else :
-                    infection(self.entity)
+                    print(loc)
+                    infection(self.entity, self)
                 if not self.jour :
                     self.jour_compteur += 1
                 
             if self.attente >= REPOS:
                 self.jour = not self.jour
+
                 self.attente = 0
         else:
             self.attente = 0
