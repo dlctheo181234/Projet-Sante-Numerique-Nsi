@@ -7,6 +7,7 @@ from entity import Entity, generer_entity
 from mapgen import Map
 from virus import *
 
+
 TILE_SIZE = 4
 MAP_W, MAP_H = 480, 270
 REPOS = 60 * 4
@@ -24,6 +25,7 @@ class Game:
         self.police = pygame.font.SysFont("arial", 36)  # créée une seule fois, pas à chaque frame
         self.jour_compteur = 0
         self.number_infected = 0
+        self.evolution_L = []
         self.page = False # False = simulation / True = graphe.
         self.generer()
 
@@ -70,14 +72,13 @@ class Game:
 
             texte_surface = self.police.render("Jour : " + str(self.jour_compteur), True, (255, 255, 255))
             monde.blit(texte_surface, (20, 20))
-        else :
-            h=h
-        
+        '''else :
+            zone_graphe = pygame.Rect(self.screen.width//6, self.screen.height//4, self.screen.width//2, self.screen.height//2)
+            pygame.Surface((self.screen.width//2, self.screen.height//2), pygame.SRCALPHA)
+            pygame.draw.polygon(zone_graphe, (255, 255, 255), self.evolution_infection)'''
     
-        # On affiche d'abord le monde redimensionné
         self.screen.blit(pygame.transform.scale(monde, self.screen.get_size()), (0, 0))
         
-        # Puis on colle le texte cliquable par-dessus (sans bouton, juste le texte)
         self.screen.blit(self.texte_evol, self.rect_evol)
 
     def change_daycycle(self):
@@ -88,12 +89,12 @@ class Game:
                 if self.jour_compteur == 1 and not self.jour: # C'est le premier jour, au crépuscule, donc on infecte.
                     self.virus0.infect(rd.choice(self.entity), self)
                 else :
-                    print(loc)
                     infection(self.entity, self)
                 if not self.jour :
                     self.jour_compteur += 1
                 
             if self.attente >= REPOS:
+                self.evolution()
                 self.jour = not self.jour
 
                 self.attente = 0
@@ -125,13 +126,13 @@ class Game:
                     self.texte_evol = self.police.render("Voir l'évolution", True, (20, 220, 20))
                         
             self.update()
-            self.evolution()
             self.draw()
             pygame.display.flip()
             self.clock.tick(60)
 
     def evolution(self):
-        return
+        self.evolution_L.append([self.jour_compteur, self.number_infected])
+        print(self.evolution_L)
 
 
 if __name__ == "__main__":

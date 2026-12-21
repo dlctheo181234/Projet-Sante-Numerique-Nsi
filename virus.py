@@ -43,5 +43,5 @@ def infection(L_entity, Game):
                 if j is i :
                     print("je suis moi")
                     continue
-                elif rd.randint(0, 100)/100 > i.virus.C_proba: #Je ne sais pas pourquoi, mais rd.random(1) ne marchait pas.
+                elif rd.randint(0, 100)/100 <= i.virus.C_proba: #Je ne sais pas pourquoi, mais rd.random(1) ne marchait pas.
                     i.virus.infect(j, Game)
