@@ -11,7 +11,7 @@ from graphe_evo import graphe_evolution_draw
 
 TILE_SIZE = 4
 MAP_W, MAP_H = 480, 270
-REPOS = 60 * 4
+REPOS = 60 * 2 #Diminué pour que la simulation aille plus vite.
 
 class Game:
     def __init__(self):
@@ -135,7 +135,6 @@ class Game:
             self.evolution_L.append([self.jour_compteur+0.5, self.number_infected])
         else :
             self.evolution_L.append([self.jour_compteur, self.number_infected])
-        print(self.evolution_L)
 
 
 if __name__ == "__main__":

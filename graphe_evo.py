@@ -7,7 +7,7 @@ tampon = deque(maxlen=MAX_POINTS)
 
 COULEUR_FOND = (240, 240, 240)
 COULEUR_INFECTES = (240, 40, 40)
-COULEUR_SAINS = (240, 240, 240)
+COULEUR_SAINS = (200, 200, 200)
 COULEUR_BORDURE = (110, 118, 132)
 
 def graphe_evolution_draw(screen, population, evolution):

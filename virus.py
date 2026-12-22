@@ -39,9 +39,7 @@ def infection(L_entity, Game):
         if i.virus != None: #Si déjà infecté par un virus.
             bat = i.currentloc
             for j in bat.workers: #Regarde tout ceux ce trouvant dans le même bâtiment, pour éventuellement les infecter.
-                print(j)
                 if j is i :
-                    print("je suis moi")
                     continue
                 elif rd.randint(0, 100)/100 <= i.virus.C_proba: #Je ne sais pas pourquoi, mais rd.random(1) ne marchait pas.
                     i.virus.infect(j, Game)
