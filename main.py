@@ -6,6 +6,7 @@ from btp import generer_batiments
 from entity import Entity, generer_entity
 from mapgen import Map
 from virus import *
+from graphe_evo import graphe_evolution_draw
 
 
 TILE_SIZE = 4
@@ -48,6 +49,7 @@ class Game:
 
         generer_entity(self.batiments, 2)
         self.entity = Entity.instances
+        self.total = len(self.entity)
 
     def update(self):
         """Logique du jeu : cycle jour/nuit, déplacements et état des Gugus."""
@@ -72,10 +74,8 @@ class Game:
 
             texte_surface = self.police.render("Jour : " + str(self.jour_compteur), True, (255, 255, 255))
             monde.blit(texte_surface, (20, 20))
-        '''else :
-            zone_graphe = pygame.Rect(self.screen.width//6, self.screen.height//4, self.screen.width//2, self.screen.height//2)
-            pygame.Surface((self.screen.width//2, self.screen.height//2), pygame.SRCALPHA)
-            pygame.draw.polygon(zone_graphe, (255, 255, 255), self.evolution_infection)'''
+        else :
+            graphe_evolution_draw(monde, self.total, self.evolution_L)
     
         self.screen.blit(pygame.transform.scale(monde, self.screen.get_size()), (0, 0))
         
@@ -131,7 +131,10 @@ class Game:
             self.clock.tick(60)
 
     def evolution(self):
-        self.evolution_L.append([self.jour_compteur, self.number_infected])
+        if(self.jour):
+            self.evolution_L.append([self.jour_compteur+0.5, self.number_infected])
+        else :
+            self.evolution_L.append([self.jour_compteur, self.number_infected])
         print(self.evolution_L)
 
 
