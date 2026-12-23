@@ -35,7 +35,7 @@ class Entity:
         self.y = y
         self.clock = 60
         self.target = None
-        self.speed = 2
+        self.speed = 4
         self.currentloc = property
         self.property = property
         self.state = SAIN

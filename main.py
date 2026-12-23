@@ -11,19 +11,16 @@ from graphe_evo import graphe_evolution_draw
 
 TILE_SIZE = 4
 MAP_W, MAP_H = 480, 270
-REPOS = 60 * 2 #Diminué pour que la simulation aille plus vite.
+REPOS = 60 * 1 #Diminué pour que la simulation aille plus vite.
 
 class Game:
     def __init__(self):
         logo = pygame.image.load("Assets/Gugus_sains.png")
-        self.screen = pygame.display.set_mode(
-            (1280, 720),
-            pygame.RESIZABLE,
-        )
+        self.screen = pygame.display.set_mode((1280, 720), pygame.RESIZABLE,)
         pygame.display.set_icon(logo)
         pygame.display.set_caption("Gugus Epidemie")
         self.clock = pygame.time.Clock()
-        self.police = pygame.font.SysFont("arial", 36)  # créée une seule fois, pas à chaque frame
+        self.police = pygame.font.SysFont("arial", 36)
         self.jour_compteur = 0
         self.number_infected = 0
         self.evolution_L = []
@@ -36,7 +33,7 @@ class Game:
         #Pour le bouton :
         self.texte_evol = self.police.render("Voir l'évolution", True, (20, 220, 20))
         self.rect_evol = self.texte_evol.get_rect(bottomright=(self.screen.width - 10, self.screen.height - 5))
-
+                        
     def generer(self):
         self.number_infected, self.jour_compteur = 0, 0
         Entity.instances.clear()
@@ -71,12 +68,11 @@ class Game:
             for c in self.entity:
                 centre = (round(c.x * TILE_SIZE), round(c.y * TILE_SIZE))
                 monde.blit(c.sprite, c.sprite.get_rect(center=centre))
-
-            texte_surface = self.police.render("Jour : " + str(self.jour_compteur), True, (255, 255, 255))
-            monde.blit(texte_surface, (20, 20))
         else :
             graphe_evolution_draw(monde, self.total, self.evolution_L)
-    
+
+        texte_surface = self.police.render("Jour : " + str(self.jour_compteur), True, (255, 255, 255))
+        monde.blit(texte_surface, (20, 20))
         self.screen.blit(pygame.transform.scale(monde, self.screen.get_size()), (0, 0))
         
         self.screen.blit(self.texte_evol, self.rect_evol)
@@ -124,6 +120,7 @@ class Game:
                             self.page = not self.page
                 else: 
                     self.texte_evol = self.police.render("Voir l'évolution", True, (20, 220, 20))
+                self.rect_evol = self.texte_evol.get_rect(bottomright=(self.screen.width - 10, self.screen.height - 5)) #Je le remet ici pour qu'il s'adapte à la position de l'écran.
                         
             self.update()
             self.draw()
